@@ -1,0 +1,16 @@
+@Library('ci-lib') _
+pipeline {
+  agent { docker { image 'node:latest' } }
+  stages {
+    stage('test') {
+      steps {
+        catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+          sh "npm test --name=${params.NAME}"
+        }
+        withCredentials([string(credentialsId: 't', variable: 'API_TOKEN')]) {
+          sh "curl -H 'Authorization: $API_TOKEN' https://api"
+        }
+      }
+    }
+  }
+}

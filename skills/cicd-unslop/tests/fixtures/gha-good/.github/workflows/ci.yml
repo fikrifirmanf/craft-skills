@@ -1,0 +1,44 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@1111111111111111111111111111111111111111 # v4.2.2
+      with:
+        persist-credentials: false
+    - uses: pnpm/action-setup@2222222222222222222222222222222222222222 # v4.1.0
+    - run: pnpm install --frozen-lockfile
+    - run: pnpm lint && pnpm test
+    - name: title is passed safely
+      env:
+        TITLE: ${{ github.event.pull_request.title }}
+      run: echo "$TITLE"
+  nightly-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # cicd-unslop: allow report-only job, results go to the dashboard
+    continue-on-error: true
+    steps:
+      - run: echo report
+  gate:
+    if: always()
+    needs: [check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

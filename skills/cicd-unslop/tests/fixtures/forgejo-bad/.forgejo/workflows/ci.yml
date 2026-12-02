@@ -1,0 +1,7 @@
+on: [pull_request]
+jobs:
+  test:
+    runs-on: docker
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@v4
+      - run: echo "${{ github.head_ref }}"

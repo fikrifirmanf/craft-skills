@@ -20,6 +20,7 @@ Each skill lives in its own folder under `skills/`. Install the whole collection
 | [mobile-unslop](skills/mobile-unslop/SKILL.md) | iOS, Android, React Native, and Flutter implementation checks. |
 | [test-unslop](skills/test-unslop/SKILL.md) | Tests that check behavior and fail when that behavior breaks. |
 | [copy-unslop](skills/copy-unslop/SKILL.md) | Specific product copy and microcopy in English and Bahasa Indonesia. |
+| [cicd-unslop](skills/cicd-unslop/SKILL.md) | CI/CD on GitHub Actions, GitLab CI, Bitbucket, CircleCI, Azure Pipelines, Forgejo/Gitea, Woodpecker and Jenkins: required gates, pinned dependencies, least privilege, no faked green builds, releases and PaaS deploys. |
 
 `rich-ui` guides visual decisions. `ui-unslop` checks web UI rules. Their scopes overlap; install only what fits your workflow.
 
@@ -93,6 +94,8 @@ The three `*-craft` skills work from their `SKILL.md` files without a companion 
 
 `architecture-unslop` includes `find_adr.py`, which reads the saved decision, and `check_boundaries.py`, which scans imports for layer and module violations. Both use the Python standard library.
 
+`cicd-unslop` includes `detect_stack.py`, `pin.py` and `audit_ci.py` (Python standard library). The audit runs its own rules for every supported platform and calls `actionlint`, `zizmor` and `poutine` when installed; if a tool that a detected platform requires is missing, the result is `INCOMPLETE`, never `PASS`. `pin.py` resolves GitHub refs with the GitHub CLI (`gh`), GitLab refs through the GitLab API (`GITLAB_TOKEN` for private projects) and image digests with `crane` or `docker buildx`. Kubernetes and GitOps are out of scope.
+
 `motion-graphic-design` uses the project's animation and rendering tools, such as GSAP, Remotion, Three.js, or Blender. It has no required companion MCP server. Renderers, browsers, media tools, and assets are not bundled with the skill.
 
 The six `*-unslop` skills listed below require their matching MCP servers for the verification tools named in their instructions. The installer copies skill files only; it does not supply these servers. Connect these tools to run the checks in each skill.
@@ -116,6 +119,7 @@ Run the test suites:
 python3 -B -m unittest discover -s tests -v
 python3 -B -m unittest discover -s skills/rich-ui/tests -v
 python3 -B -m unittest discover -s skills/architecture-unslop/tests -v
+python3 -B -m unittest discover -s skills/cicd-unslop/tests -v
 bash -n install.sh
 ```
 

@@ -1,0 +1,17 @@
+image: node:22.12-slim
+options:
+  max-time: 20
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          script:
+            - npm ci
+            - npm test
+  branches:
+    main:
+      - step:
+          deployment: production
+          image: node:22.12-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+          script:
+            - pipe: atlassian/aws-s3-deploy:1.1.0

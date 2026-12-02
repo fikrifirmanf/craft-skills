@@ -1,0 +1,7 @@
+jobs:
+  - job: test
+    timeoutInMinutes: 15
+    steps:
+      - checkout: self
+        persistCredentials: false
+      - script: npm ci && npm test

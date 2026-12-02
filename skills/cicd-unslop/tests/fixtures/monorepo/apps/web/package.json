@@ -1,0 +1,1 @@
+{"name":"web","scripts":{"build":"next build"},"dependencies":{"next":"15"}}

@@ -1,0 +1,13 @@
+version: 2.1
+orbs:
+  node: circleci/node@volatile
+  aws: circleci/aws-cli@4
+jobs:
+  test:
+    docker:
+      - image: cimg/node:latest
+    steps:
+      - run: yarn install
+      - run:
+          command: yarn test
+          when: always

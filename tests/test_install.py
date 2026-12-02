@@ -12,7 +12,7 @@ SPEC = importlib.util.spec_from_file_location('craft_install', ROOT / 'scripts' 
 INSTALLER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(INSTALLER)
 NAMES = {
-    'architecture-unslop', 'backend-unslop', 'copy-unslop', 'design-craft',
+    'architecture-unslop', 'backend-unslop', 'cicd-unslop', 'copy-unslop', 'design-craft',
     'diagram-craft', 'frontend-unslop', 'mobile-unslop', 'motion-graphic-design',
     'rich-ui', 'runtime-craft', 'test-unslop', 'ui-unslop',
 }
