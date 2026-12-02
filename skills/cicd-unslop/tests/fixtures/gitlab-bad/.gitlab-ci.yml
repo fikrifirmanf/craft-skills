@@ -1,0 +1,33 @@
+include:
+  - project: 'group/shared'
+    file: '/ci.yml'
+  - project: group/other
+    ref: main
+    file: /x.yml
+  - remote: 'https://example.com/x.yml'
+  - component: $CI_SERVER_FQDN/group/comp/lint@~latest
+variables:
+  CI_DEBUG_TRACE: "true"
+test:
+  image: node:latest
+  script:
+    - npm ci
+    - eval "echo $CI_MERGE_REQUEST_TITLE"
+    - npm test || true
+  allow_failure: true
+lint:
+  image: node
+  when: manual
+  script:
+    - pnpm install
+deploy:
+  image: alpine:3.21
+  environment: production
+  cache:
+    key: deps
+    paths: [node_modules]
+  id_tokens:
+    TOKEN:
+      something: else
+  script:
+    - echo $CI_JOB_JWT

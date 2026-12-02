@@ -1,0 +1,13 @@
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: proj/templates
+      ref: refs/heads/main
+jobs:
+  - job: test
+    steps:
+      - checkout: self
+        persistCredentials: true
+      - script: npm test
+        continueOnError: true

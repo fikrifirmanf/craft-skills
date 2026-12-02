@@ -1,0 +1,16 @@
+@Library('ci-lib@v1.4.2') _
+pipeline {
+  agent { docker { image 'node:22.12-slim' } }
+  options { timeout(time: 20, unit: 'MINUTES') }
+  environment { NAME = "${params.NAME}" }
+  stages {
+    stage('test') {
+      steps {
+        sh 'npm ci && npm test --name="$NAME"'
+        withCredentials([string(credentialsId: 't', variable: 'API_TOKEN')]) {
+          sh 'curl -H "Authorization: $API_TOKEN" https://api'
+        }
+      }
+    }
+  }
+}

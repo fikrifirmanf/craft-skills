@@ -1,0 +1,8 @@
+pipelines:
+  default:
+    - step:
+        image: node
+        script:
+          - npm test || true
+          - pipe: atlassian/aws-s3-deploy:latest
+          - pipe: atlassian/slack-notify:2

@@ -1,0 +1,30 @@
+name: bad
+on:
+  pull_request:
+    paths: ["src/**"]
+  pull_request_target:
+  issue_comment:
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: npm install
+      - run: npm test || true
+      - run: npx jest --passWithNoTests
+        continue-on-error: true
+      - run: |
+          echo "Title: ${{ github.event.pull_request.title }}"
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            console.log("${{ github.event.comment.body }}")
+      - uses: docker://alpine:latest
+      - run: ssh -o StrictHostKeyChecking=no deploy@host true
+        env:
+          ACTIONS_STEP_DEBUG: true
+  shared:
+    uses: org/shared/.github/workflows/ci.yml@main
+    secrets: inherit

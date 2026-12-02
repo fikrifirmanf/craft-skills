@@ -1,0 +1,27 @@
+include:
+  - project: group/ci-templates
+    ref: 1111111111111111111111111111111111111111
+    file: /templates/node.yml
+  - component: $CI_SERVER_FQDN/group/components/lint@1.4.2
+  - template: Jobs/SAST.gitlab-ci.yml
+  - local: ci/deploy.yml
+
+default:
+  image: node:22.12-slim
+  interruptible: true
+  timeout: 15m
+
+check:
+  stage: test
+  script:
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm lint
+    - pnpm test
+    - echo "$CI_COMMIT_TITLE"
+
+nightly:
+  script:
+    - pnpm run report
+  # cicd-unslop: allow report-only, failures are tracked in the dashboard
+  allow_failure: true
